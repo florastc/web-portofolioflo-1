@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#dbe4e8",
+                        "inverse-surface": "#2f3131",
+                        "primary-container": "#1b365d",
+                        "on-tertiary-fixed-variant": "#3f484b",
+                        "inverse-on-surface": "#f0f1f1",
+                        "surface": "#f9f9f9",
+                        "surface-container-low": "#f3f3f4",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#465f88",
+                        "primary": "#002046",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c4c6cf",
+                        "background": "#f9f9f9",
+                        "surface-container": "#eeeeee",
+                        "outline": "#74777f",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#141d20",
+                        "secondary-container": "#9eddff",
+                        "on-primary-fixed-variant": "#2e476f",
+                        "primary-fixed-dim": "#aec7f7",
+                        "secondary": "#1f6583",
+                        "primary-fixed": "#d6e3ff",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#1a6280",
+                        "on-background": "#1a1c1c",
+                        "surface-variant": "#e2e2e2",
+                        "on-primary-container": "#87a0cd",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#90cff0",
+                        "on-secondary-fixed": "#001e2b",
+                        "tertiary-container": "#2e373a",
+                        "secondary-fixed": "#c1e8ff",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "on-surface": "#1a1c1c",
+                        "on-surface-variant": "#44474e",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-dim": "#dadada",
+                        "on-tertiary-container": "#97a0a4",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#004d67",
+                        "surface-container-high": "#e8e8e8",
+                        "inverse-primary": "#aec7f7",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#001b3d",
+                        "tertiary": "#192225",
+                        "tertiary-fixed-dim": "#bfc8cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "margin-desktop": "40px",
+                        "container-max": "1280px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "code-snippet": ["JetBrains Mono"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "code-snippet": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-surface border-b border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-desktop flex justify-between items-center h-20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-headline-md">biotech</span>
+<span class="font-headline-md text-headline-md font-bold tracking-tight text-primary">ANGELINA FLORA CHRISYANTI</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#learning">Learning Journey</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md text-label-md" href="#about">About</a>
+<button class="bg-primary text-on-primary px-6 py-2 rounded font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">Contact</button>
+</nav>
+<button class="md:hidden material-symbols-outlined text-on-surface">menu</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[707px] flex items-center overflow-hidden py-20">
+<div class="absolute inset-0 z-0">
+
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-12 gap-gutter relative z-10">
+<div class="md:col-span-7 flex flex-col justify-center">
+<span class="text-secondary font-label-md text-label-md mb-4 tracking-widest">PORTFOLIO EXPOSE</span>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-6 leading-tight">Angelina Flora Chrisyanti</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant mb-10 max-w-2xl border-l-4 border-secondary pl-6">
+                        Future Forensic Pathologist <span class="text-secondary">|</span> Web Development Enthusiast
+                    </p>
+<div class="flex gap-4">
+<a class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all flex items-center gap-2 shadow-sm" href="#learning">
+                            View Journey <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<a class="border border-secondary text-secondary px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-secondary-fixed transition-all" href="#about">
+                            About Me
+                        </a>
+</div>
+</div>
+<div class="md:col-span-5 flex justify-center items-center">
+<div class="relative w-full aspect-[4/5] max-w-md">
+<div class="absolute inset-0 border-2 border-secondary translate-x-4 translate-y-4 rounded-xl"></div>
+<div class="relative h-full w-full bg-surface-container overflow-hidden rounded-xl border border-outline-variant shadow-lg">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a confident young woman with a focused expression, representing Angelina Flora Chrisyanti. She is dressed in smart corporate attire with a subtle clinical aesthetic. The background is a crisp, minimalist medical research environment with cool blue and white tones, soft daylighting, and a high-end editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmmIMf3VRsrruVDGsb9042Q_j_YGXo905yNk6DVV6fTOm6k0H8caBiee2p0K7ws3z_BoMGoyLGQzgHteMTA4VGKxpv6RZHV7aEfBH7BBfvCAd3RkM-HlSupecc9DZ5irCvg90JjdfrK_yO8FrYWMKvomsH_MPyL_je0A9ljB0rPFmTsmgzIqF9JS_QbuYbAhdsoETc1IoTMAO9E526LEZZswvq3X709FaUaXz9t0g8K6ZswJ-tVhADy_E1ALDuV5pUo1v7cbXWifI"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Learning Journey Section -->
+<section class="py-24 bg-surface-container-lowest" id="learning">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Learning Journey: HTML &amp; CSS</h2>
+<div class="h-1 w-24 bg-secondary"></div>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-secondary-container transition-all cursor-pointer" onclick="scrollSlider(-1)">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-secondary-container transition-all cursor-pointer" onclick="scrollSlider(1)">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar scroll-smooth pb-8" id="journey-slider">
+<!-- Slide 1 -->
+<div class="flex-none w-[400px] bg-white border border-[#E8F1F5] p-6 hover:shadow-xl transition-shadow duration-300">
+<div class="aspect-video bg-primary-container rounded mb-6 overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-4xl">code</span>
+</div>
+<img class="w-full h-full object-cover" data-alt="A clean, high-contrast code snippet of semantic HTML5 structure inside a modern dark-themed IDE. The code includes tags like header, main, and section, highlighted with surgical precision in teal and white colors. The overall aesthetic is professional, technical, and organized, reflecting medical-grade meticulousness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk6SsKrM7TkcRXueqJxHCus2hBFAl3wj0miFZbrXNvweo7OryQIn-9i4eDCGYNOAJtF3ecOtn37jsBcnu0zvi3cq5khLldxwptAsbrJ_0_wTB4yx7ImHBbjNxiAxNahP-8_CEpxzcUB10aY_Q6yO32OTFCT0gxc30l5zcf5UX0y0RQB_o9uw1FsJvLfVIgaa4KGwxJBpxiE3PSUGpbgPZUti1IPvajPrsiPgh5-5KOW6_pjPlHxTibZnn1_P-5Ji6QprzGGuIoDoE"/>
+</div>
+<span class="font-label-md text-label-md text-secondary mb-2 block uppercase tracking-wider">Module 01</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Semantic HTML Basics</h3>
+<p class="text-on-surface-variant font-body-md line-clamp-3">Mastering the structural backbone of accessible web architecture, focusing on clean hierarchy and clinical organization of data.</p>
+</div>
+<!-- Slide 2 -->
+<div class="flex-none w-[400px] bg-white border border-[#E8F1F5] p-6 hover:shadow-xl transition-shadow duration-300">
+<div class="aspect-video bg-primary-container rounded mb-6 overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-4xl">dashboard</span>
+</div>
+<img class="w-full h-full object-cover" data-alt="A sophisticated UI layout demonstrating CSS Flexbox principles. A grid of cards is perfectly aligned within a professional web dashboard, using a palette of medical blues and sterile whites. The visual emphasizes spacing, alignment, and modern corporate minimalist design, presented as a clean technical showcase." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmKtHtopz4vhAt5Rik8gTGLfn9QeUbYE0zKxwfQrnBRheF8JegjFCU2Rn_U6EaqYt867nFTitfx32OCGG2GYcScjaofdzQ0g9XhaJJ51GP4IPuO1_jTUY7ZVIZ3jtAjrB8OOYAWpCKJGxSN-cKiJQJ3pqXix9b3xOR_Gh7iCNXcqkasYE1r9szSQ6nYgLI1him6QzD9ddJizW8xlGbJf0n9iY-EcHhZSFbJ-di_NZccHnlO3FyI5m8pSJ1eXjYLNZUdvUZE6VP0cA"/>
+</div>
+<span class="font-label-md text-label-md text-secondary mb-2 block uppercase tracking-wider">Module 02</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">CSS Flexbox Layouts</h3>
+<p class="text-on-surface-variant font-body-md line-clamp-3">Implementing responsive design patterns that adapt seamlessly across devices, maintaining structural integrity under any screen resolution.</p>
+</div>
+<!-- Slide 3 -->
+<div class="flex-none w-[400px] bg-white border border-[#E8F1F5] p-6 hover:shadow-xl transition-shadow duration-300">
+<div class="aspect-video bg-primary-container rounded mb-6 overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-4xl">palette</span>
+</div>
+<img class="w-full h-full object-cover" data-alt="A digital mood board showing CSS variable definitions and color palettes optimized for clinical environments. Deep medical blues, subtle greys, and crisp whites are arranged in a structured layout, reflecting the intersection of forensic science and digital design technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUb336kmoyxNVE9GAXpzH9d8rqE6Kz_a0nd2ugtehQ_g-WHNQTFiiRghQlukgcAUkvaZlLXO-xmCtJ3oG4Njql_9MmEthc9gcPtLVErV3tzFjMRf50tAZeVlo9-yBAykIOGlgIjeL0SLKxptQtBWnKbb4kFcYTq9732wGBMfqmQB8DLC7cGHdG3KRUIiF6kMmmiDm3n45pEGlbqnUS8SySXwQ5MmCqCs8m4wDw9zX35b8OIK7Ndji-k4F-to5mm0MHg0ewfma1HiI"/>
+</div>
+<span class="font-label-md text-label-md text-secondary mb-2 block uppercase tracking-wider">Module 03</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Advanced CSS Styling</h3>
+<p class="text-on-surface-variant font-body-md line-clamp-3">Exploring the intersection of aesthetics and utility through custom properties, animations, and high-fidelity visual tokens.</p>
+</div>
+<!-- Slide 4 -->
+<div class="flex-none w-[400px] bg-white border border-[#E8F1F5] p-6 hover:shadow-xl transition-shadow duration-300">
+<div class="aspect-video bg-primary-container rounded mb-6 overflow-hidden relative group">
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-4xl">grid_view</span>
+</div>
+<img class="w-full h-full object-cover" data-alt="A complex CSS Grid visualization showing an asymmetrical layout design. The grid lines are visible and highlighted in a neon blue, demonstrating precise technical control over digital space. The background is a clean white sterile environment, mirroring a digital laboratory workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByj14ZQlwW5UXONtW34FyPz4nuetGIjcBmhbr-fTisp4mykOucjfLli4T-ucfdE_Y64OfF_vTxiAhABii62fPGW8LK7PCsDTBF7IzXvsafZp64a1T84VbKn_g15r3NLQNHNr8AqjBnhJv0YeYyrwjaZCPT4qoX0evQk1NC6asZ5odyJ4wfwR1Y0H9HQxGpIg29gXyD7Yw6mzB_7IGiA2DjykuVknxdIpMtCablSs_7V_tDVpOFxlqgvC69FhgA15Vr2Bn34-5o5OE"/>
+</div>
+<span class="font-label-md text-label-md text-secondary mb-2 block uppercase tracking-wider">Module 04</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">CSS Grid Systems</h3>
+<p class="text-on-surface-variant font-body-md line-clamp-3">Building complex, multi-dimensional layouts that offer total control over white space and information density.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- About Me Section -->
+<section class="py-24 bg-surface" id="about">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-secondary-fixed rounded-full opacity-50 blur-3xl"></div>
+<div class="relative z-10 glass-card border border-outline-variant p-8 rounded-2xl">
+<div class="flex gap-4 mb-8">
+<div class="w-12 h-12 bg-primary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-white">microwave</span>
+</div>
+<div class="w-12 h-12 bg-secondary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-white">code</span>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6">Meticulous by Nature, Scientific by Training</h2>
+<p class="text-on-surface-variant mb-6 leading-relaxed">
+                                My path is uniquely carved at the intersection of biological science and digital innovation. As an aspiring forensic pathologist, I am driven by the pursuit of truth and the investigative rigor required to uncover it. 
+                            </p>
+<p class="text-on-surface-variant mb-8 leading-relaxed">
+                                This same analytical mindset fueled my passion for web development. I find the same satisfaction in debugging complex code as I do in scientific inquiry—both require a sterile focus, structured logic, and an unwavering attention to detail.
+                            </p>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<h4 class="font-bold text-primary mb-1">Investigation</h4>
+<p class="text-sm text-on-surface-variant">Deep analysis of complex systems.</p>
+</div>
+<div>
+<h4 class="font-bold text-primary mb-1">Development</h4>
+<p class="text-sm text-on-surface-variant">Building clean, robust architecture.</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<span class="text-secondary font-label-md text-label-md mb-4 block">CORE COMPETENCIES</span>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-12">The Dual Expertise</h2>
+<div class="space-y-10">
+<div class="flex gap-6">
+<div class="flex-none w-px h-full bg-outline-variant relative">
+<div class="absolute top-0 -left-1 w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Forensic Pathology</h3>
+<p class="text-on-surface-variant">Studying the science of disease and investigation with a focus on meticulous documentation and medical precision.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-none w-px h-full bg-outline-variant relative">
+<div class="absolute top-0 -left-1 w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Web Development</h3>
+<p class="text-on-surface-variant">Crafting digital experiences using HTML, CSS, and modern UI frameworks with a focus on clean code and accessibility.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-none w-px h-full bg-outline-variant relative">
+<div class="absolute top-0 -left-1 w-2 h-2 rounded-full bg-secondary"></div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Logical Synthesis</h3>
+<p class="text-on-surface-variant">Applying scientific methodology to technical problem-solving and systemic architectural design.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter/Call to Action -->
+<section class="py-20">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="bg-primary-container rounded-3xl p-12 relative overflow-hidden text-center">
+<div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+
+</div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Let's Collaborate on the Future</h2>
+<p class="text-on-primary-container mb-10">Whether you're interested in medical research, forensic technology, or web development projects, I'm always open to scientific and technical discussions.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<input class="px-6 py-4 rounded-lg bg-surface/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-secondary w-full sm:w-80" placeholder="Your medical/tech interest..." type="email"/>
+<button class="bg-secondary text-white px-8 py-4 rounded-lg font-bold hover:bg-secondary/90 transition-all">Send Message</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-auto bg-surface-container border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center gap-base">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-headline-md text-headline-md font-bold text-primary">ALEXIS VANCE</span>
+<p class="text-on-surface-variant font-body-md">© 2024 Alexis Vance. Clinical Pathology &amp; Forensic Tech.</p>
+</div>
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all font-body-md" href="#">LinkedIn</a>
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all font-body-md" href="#">GitHub</a>
+<a class="text-on-surface-variant hover:text-secondary hover:underline transition-all font-body-md" href="#">ResearchGate</a>
+</div>
+</div>
+</footer>
+<script>
+        function scrollSlider(direction) {
+            const slider = document.getElementById('journey-slider');
+            const scrollAmount = 424; // Width + Gap
+            slider.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Add a subtle scroll animation for sections
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
